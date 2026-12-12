@@ -7,6 +7,7 @@ Shared Claude Code slash commands for app QA.
 | Command | What it does |
 |---|---|
 | `/test-localization` | Asks for a build (APK, Play Store link, or installed package), installs it on an Android emulator, switches every language through the app's own language menu, takes screenshots, and writes `localization-report.md` with untranslated text, truncation, RTL and formatting issues. |
+| `/test-display` | Asks for a build, then checks every main screen (including the caller-ID popup and after-call screen, using fake calls on the emulator) in dark mode, large fonts (130%/200%), display zoom, a bigger screen, landscape, and bold/high-contrast text. Restores all settings after and writes `display-report.md` with cut-off text, overlaps, dark-mode colour problems and crashes. |
 
 ## Install
 
