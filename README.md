@@ -8,6 +8,7 @@ Shared Claude Code slash commands for app QA.
 |---|---|
 | `/test-localization` | Asks for a build (APK, Play Store link, or installed package), installs it on an Android emulator, switches every language through the app's own language menu, takes screenshots, and writes `localization-report.md` with untranslated text, truncation, RTL and formatting issues. |
 | `/test-display` | Asks for a build, then checks every main screen (including the caller-ID popup and after-call screen, using fake calls on the emulator) in dark mode, large fonts (130%/200%), display zoom, a bigger screen, landscape, and bold/high-contrast text. Restores all settings after and writes `display-report.md` with cut-off text, overlaps, dark-mode colour problems and crashes. |
+| `/seed-contacts` | Fills the emulator with fake test data: contacts (fast vCard import), call history (incoming, outgoing, missed, rejected, blocked, private numbers, spread over 30 days) and SMS (OTP, bank, Hindi, long text). Sets: small, realistic, edge cases (long names, emoji, other scripts, odd number formats, duplicates) and stress (2000 contacts). Can clear old data first. |
 
 ## Install
 
