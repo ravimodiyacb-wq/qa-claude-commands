@@ -27,7 +27,15 @@ To get updates later: `git pull`, then copy again (Option A).
 ## Requirements
 
 - Android Studio SDK at `%LOCALAPPDATA%\Android\Sdk` (adb, emulator, build-tools)
-- At least one emulator (AVD), e.g. `Medium_Phone_API_37.0` (Android 13+ for per-app languages)
+- Java (Android Studio's bundled `jbr` works)
+- An Android 13+ (API 33+) emulator. If you don't have one, the command offers to create `Loc_Small_API<NN>` (small screen, best for spotting cut-off text), installing the Android SDK command-line tools first if needed.
+
+Create one yourself:
+
+```powershell
+$env:JAVA_HOME = "C:\Program Files\Android\Android Studio\jbr"
+& "$env:LOCALAPPDATA\Android\Sdk\cmdline-tools\latest\bin\avdmanager.bat" create avd -n Loc_Small_API37 -k "system-images;android-37.0;google_apis_playstore;x86_64" -d small_phone
+```
 
 ## Use
 

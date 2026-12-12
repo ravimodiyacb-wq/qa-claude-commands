@@ -21,9 +21,16 @@ Tools (not on PATH, use full paths):
 - emulator: `<SDK>\emulator\emulator.exe`
 - aapt: newest folder in `<SDK>\build-tools\*\aapt.exe`
 
-1. `emulator -list-avds`. Use `Medium_Phone_API_37.0` unless the user names another. If none exists, ask before creating one.
-2. If no `emulator-*` device is in `adb devices`, start it in the background (`run_in_background`), then `adb -s emulator-5554 wait-for-device` and poll `getprop sys.boot_completed` until it is `1`.
-3. Always target the emulator with `-s emulator-XXXX`. Never change a real phone's settings.
+- sdkmanager / avdmanager: `<SDK>\cmdline-tools\latest\bin\*.bat` (set `$env:JAVA_HOME = "C:\Program Files\Android\Android Studio\jbr"` first)
+
+1. `emulator -list-avds`. Prefer `Loc_Small_API37` (small 720x1280 screen, shows cut-off text best). Also offer `Medium_Phone_API_37.0` for a normal-size check. If the user names another, use that.
+2. **If no suitable emulator exists**, ask the user, then create one:
+   - Command-line tools missing (`<SDK>\cmdline-tools\latest` not there)? Ask, then install them: get the Windows `cmdline-tools;latest` archive URL, size and SHA-1 from `https://dl.google.com/android/repository/repository2-3.xml`, download to a new scratchpad folder, check the SHA-1, unzip, and move `cmdline-tools` to `<SDK>\cmdline-tools\latest`.
+   - Use a system image already in `<SDK>\system-images` if it is Android 13+ (API 33+). If none, ask before downloading one (about 1.5 GB): `sdkmanager "system-images;android-35;google_apis;x86_64"`. `google_apis_playstore` images have the Play Store (needed for Play links) but can't change the system language with root; `google_apis` images can.
+   - Create it: `echo no | avdmanager create avd -n Loc_Small_API<NN> -k "<image id>" -d small_phone`.
+3. If no `emulator-*` device is in `adb devices`, start it in the background (`run_in_background`): `emulator -avd <name> -no-audio`. Add `-wipe-data -no-snapshot-load` for a fresh-phone start (needed to test the first-launch language). Then poll `adb -s emulator-5554 shell getprop sys.boot_completed` until it is `1` (about 1–2 minutes).
+4. Check it works: `adb -s emulator-5554 shell cmd locale get-app-locales com.android.settings` should answer without error.
+5. Always target the emulator with `-s emulator-XXXX`. Never change a real phone's settings. When the run ends, leave the emulator running unless the user asks to close it.
 
 ## Step 3 — Install the build
 
